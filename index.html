@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Application personnelle de suivi musculation et course à pied, 100 % locale et hors ligne.">
+
+  <!-- iOS PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IronPace">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="./css/styles.css">
+  <title>IronPace — Muscu & Course</title>
+
+  <!-- Chart.js (cached by Service Worker for offline use) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left">
+        <img src="./assets/icon.svg" alt="IronPace" class="brand-logo" width="28" height="28">
+        <div>
+          <h1 class="app-title" id="headerTitle">Séance</h1>
+          <p class="app-subtitle" id="headerSubtitle">Muscu &amp; Course</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="status-pill" id="offlineBadge" hidden>Hors ligne</span>
+        <button class="icon-btn" id="quickBackupBtn" title="Sauvegarde rapide JSON" aria-label="Sauvegarde rapide JSON"></button>
+      </div>
+    </header>
+
+    <main class="app-main" id="appMain" aria-live="polite">
+      <div class="loading-screen">
+        <div class="spinner"></div>
+        <p>Chargement de tes données locales…</p>
+      </div>
+    </main>
+
+    <!-- Floating auto rest timer bar (visible whenever a timer is active) -->
+    <div id="timerBarHost" class="timer-bar-host" hidden></div>
+
+    <!-- Bottom Tab Navigation (thumb-friendly for iPhone) -->
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-btn is-active" data-tab="workout" type="button">
+        <span class="nav-icon" data-icon="dumbbell"></span>
+        <span class="nav-label">Séance</span>
+      </button>
+      <button class="nav-btn" data-tab="week" type="button">
+        <span class="nav-icon" data-icon="calendar"></span>
+        <span class="nav-label">Semaine</span>
+      </button>
+      <button class="nav-btn" data-tab="pr" type="button">
+        <span class="nav-icon" data-icon="trophy"></span>
+        <span class="nav-label">PR</span>
+      </button>
+      <button class="nav-btn" data-tab="stats" type="button">
+        <span class="nav-icon" data-icon="chart"></span>
+        <span class="nav-label">Stats</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" type="button">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">Réglages</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast notifications & modal container -->
+  <div id="toastHost" class="toast-host" aria-live="assertive"></div>
+  <div id="modalHost" class="modal-host" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
