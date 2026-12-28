@@ -1,4 +1,4 @@
-/* Vue Ma semaine (V1.3) :
+﻿/* Vue Ma semaine (V1.3) :
  * 1) Planning (Semaine type répétable + semaines en avance, découpé en Matin / Après-midi, Muscu + Cardio, bouton 1-clic "Faire")
  * 2) Muscles (7j) : muscles inexploités & fatigue musculaire
  */
@@ -366,23 +366,23 @@ function renderPlanSubView(container, ctx) {
   container.querySelectorAll('[data-pmode]').forEach((btn) => {
     btn.addEventListener('click', () => {
       weekUiState.planMode = btn.dataset.pmode;
-      renderWeekView(container, ctx);
+      renderPlanSubView(container, ctx);
     });
   });
 
   container.querySelector('#prevWeekBtn')?.addEventListener('click', () => {
     weekUiState.mondayISO = addDaysISO(weekUiState.mondayISO, -7);
-    renderWeekView(container, ctx);
+    renderPlanSubView(container, ctx);
   });
 
   container.querySelector('#nextWeekBtn')?.addEventListener('click', () => {
     weekUiState.mondayISO = addDaysISO(weekUiState.mondayISO, 7);
-    renderWeekView(container, ctx);
+    renderPlanSubView(container, ctx);
   });
 
   container.querySelector('#thisWeekBtn')?.addEventListener('click', () => {
     weekUiState.mondayISO = currentMonday;
-    renderWeekView(container, ctx);
+    renderPlanSubView(container, ctx);
   });
 
   container.querySelector('#customizeWeekBtn')?.addEventListener('click', async () => {
@@ -393,7 +393,7 @@ function renderPlanSubView(container, ctx) {
     };
     await actions.saveWeekPlan(custom);
     showToast('Semaine prête à être personnalisée !', 'success');
-    renderWeekView(container, ctx);
+    renderPlanSubView(container, ctx);
   });
 
   container.querySelector('#resetWeekBtn')?.addEventListener('click', async () => {
@@ -406,7 +406,7 @@ function renderPlanSubView(container, ctx) {
     if (!ok) return;
     await actions.deleteWeekPlan(customWeekId);
     showToast('Semaine réinitialisée sur la semaine type', 'info');
-    renderWeekView(container, ctx);
+    renderPlanSubView(container, ctx);
   });
 
   // Helper pour sauvegarder une modification sur la semaine active
@@ -460,7 +460,7 @@ function renderPlanSubView(container, ctx) {
           targetPlan.days[dayKey][slotKey].push(item);
           await actions.saveWeekPlan(targetPlan);
           showToast('Ajouté au planning !', 'success');
-          renderWeekView(container, ctx);
+          renderPlanSubView(container, ctx);
         }
       });
     });
@@ -484,7 +484,7 @@ function renderPlanSubView(container, ctx) {
           activePlan.days[dayKey][slotKey][idx] = updated;
           await actions.saveWeekPlan(activePlan);
           showToast('Planning mis à jour', 'success');
-          renderWeekView(container, ctx);
+          renderPlanSubView(container, ctx);
         }
       });
     });
@@ -497,7 +497,7 @@ function renderPlanSubView(container, ctx) {
       activePlan.days[dayKey][slotKey] = list.filter((i) => i.id !== itemId);
       await actions.saveWeekPlan(activePlan);
       showToast('Retiré du planning', 'info');
-      renderWeekView(container, ctx);
+      renderPlanSubView(container, ctx);
     });
   });
 
@@ -517,7 +517,7 @@ function renderPlanSubView(container, ctx) {
       const currentDone = listItem ? isItemDone(listItem, dateISO, state) : false;
       const nextMap = { ...(state.settings.completedPlanItems || {}), [key]: !currentDone };
       await actions.saveSettings({ completedPlanItems: nextMap });
-      renderWeekView(container, ctx);
+      renderPlanSubView(container, ctx);
     });
   });
 
@@ -680,13 +680,13 @@ function renderMusclesSubView(container, ctx) {
       if (next.has(id)) next.delete(id);
       else next.add(id);
       await actions.saveSettings({ hiddenMuscles: Array.from(next) });
-      renderWeekView(container, ctx);
+      renderMusclesSubView(container, ctx);
     });
   });
 
   container.querySelector('#showHiddenMusclesOpt')?.addEventListener('change', (e) => {
     weekUiState.showHidden = e.target.checked;
-    renderWeekView(container, ctx);
+    renderMusclesSubView(container, ctx);
   });
 }
 
