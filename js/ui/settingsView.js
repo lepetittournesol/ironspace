@@ -175,7 +175,7 @@ export function renderSettingsView(container, ctx) {
         <button type="button" class="btn btn-danger btn-sm mt-2" id="wipeDataBtn">
           ${icon('trash')} Effacer historique (séries, cardio, PR)
         </button>
-        <p class="small dim mt-3">IronPace V1.3 — Stockage 100 % local (IndexedDB v2) · Planning Matin/Aprem + Cardio blocs/calories + Ma semaine.</p>
+        <p class="small dim mt-3">IronPace V1.3.2 — Stockage 100 % local (IndexedDB v2) · Planning Matin/Aprem + Cardio blocs/calories + Ma semaine.</p>
       </div>
     </div>
   `;

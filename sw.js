@@ -3,7 +3,7 @@
  * Bump CACHE_VERSION when deploying updates so iPhone gets the latest files cleanly.
  */
 
-const CACHE_VERSION = 'ironpace-v1.3.1';
+const CACHE_VERSION = 'ironpace-v1.3.2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -34,7 +34,9 @@ const CHART_JS_URL = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION).then(async (cache) => {
-      await cache.addAll(APP_SHELL);
+      // cache: 'reload' force le contournement du cache HTTP (ex: GitHub Pages max-age=600)
+      const freshRequests = APP_SHELL.map((url) => new Request(url, { cache: 'reload' }));
+      await cache.addAll(freshRequests);
       // Try pre-caching Chart.js for offline charts (non-blocking if offline at install)
       try {
         const res = await fetch(CHART_JS_URL, { mode: 'cors' });
@@ -79,22 +81,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin: stale-while-revalidate for smooth updates without breaking offline
+  // Same-origin: network-first for code/HTML (instant updates), cache fallback offline
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        const networkFetch = fetch(request)
-          .then((response) => {
-            if (response && response.ok) {
-              const copy = response.clone();
-              caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached || (request.mode === 'navigate' ? caches.match('./index.html') : undefined));
-
-        return cached || networkFetch;
-      })
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then(
+          (cached) => cached || (request.mode === 'navigate' ? caches.match('./index.html') : undefined)
+        ))
     );
   }
 });
