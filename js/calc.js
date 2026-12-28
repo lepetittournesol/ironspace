@@ -465,3 +465,48 @@ export function computeCardioBlocksTotals(blocks = [], cardioType = 'run', rpe =
     calories: hasCalories ? totalCalories : null
   };
 }
+
+const WEEKDAY_NAMES = [
+  { key: '0', label: 'Lundi', short: 'Lun' },
+  { key: '1', label: 'Mardi', short: 'Mar' },
+  { key: '2', label: 'Mercredi', short: 'Mer' },
+  { key: '3', label: 'Jeudi', short: 'Jeu' },
+  { key: '4', label: 'Vendredi', short: 'Ven' },
+  { key: '5', label: 'Samedi', short: 'Sam' },
+  { key: '6', label: 'Dimanche', short: 'Dim' }
+];
+
+export function addDaysISO(isoDate, deltaDays) {
+  const [y, m, d] = String(isoDate || todayISO()).slice(0, 10).split('-').map(Number);
+  const utc = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+  utc.setUTCDate(utc.getUTCDate() + deltaDays);
+  return utc.toISOString().slice(0, 10);
+}
+
+/**
+ * Retourne le lundi (YYYY-MM-DD) de la semaine contenant isoDate.
+ */
+export function getMondayISO(isoDate = todayISO()) {
+  const [y, m, d] = String(isoDate || todayISO()).slice(0, 10).split('-').map(Number);
+  const utc = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
+  const day = utc.getUTCDay(); // 0 = Dim, 1 = Lun, ..., 6 = Sam
+  const diffToMonday = day === 0 ? -6 : 1 - day;
+  utc.setUTCDate(utc.getUTCDate() + diffToMonday);
+  return utc.toISOString().slice(0, 10);
+}
+
+export function getWeekDays(mondayISO) {
+  return WEEKDAY_NAMES.map((w, idx) => ({
+    ...w,
+    dayIndex: idx,
+    dateISO: addDaysISO(mondayISO, idx)
+  }));
+}
+
+export function createEmptyWeekDays() {
+  const days = {};
+  for (const w of WEEKDAY_NAMES) {
+    days[w.key] = { morning: [], afternoon: [] };
+  }
+  return days;
+}

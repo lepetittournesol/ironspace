@@ -65,7 +65,8 @@ export async function importJsonBackup(file, db, mode = 'replace') {
     exercises: Array.isArray(data.exercises) ? data.exercises.length : 0,
     sets: Array.isArray(data.sets) ? data.sets.length : 0,
     runs: Array.isArray(data.runs) ? data.runs.length : 0,
-    manualPRs: Array.isArray(data.manualPRs) ? data.manualPRs.length : 0
+    manualPRs: Array.isArray(data.manualPRs) ? data.manualPRs.length : 0,
+    weekPlans: Array.isArray(data.weekPlans) ? data.weekPlans.length : 0
   };
 }
 

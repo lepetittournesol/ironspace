@@ -3,7 +3,7 @@
  * Bump CACHE_VERSION when deploying updates so iPhone gets the latest files cleanly.
  */
 
-const CACHE_VERSION = 'ironpace-v1.1.0';
+const CACHE_VERSION = 'ironpace-v1.3.0';
 const APP_SHELL = [
   './',
   './index.html',

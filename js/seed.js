@@ -350,6 +350,7 @@ export const DEFAULT_SETTINGS = {
   lastBackupAt: null,
   feelingTags: DEFAULT_FEELING_TAGS,
   hiddenMuscles: [],
+  completedPlanItems: {},
   lastExerciseId: 'ex-bench',
   lastCardioType: 'run'
 };

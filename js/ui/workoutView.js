@@ -39,6 +39,30 @@ function getLastSetForExercise(sets, exerciseId) {
   return matches[0] || null;
 }
 
+/**
+ * Pré-remplit l'onglet Séance depuis le planning "Ma semaine".
+ */
+export function applyWorkoutPreset({ date, exerciseId, category } = {}, state = null) {
+  if (date) formState.selectedDate = date;
+  if (category === 'cardio') {
+    formState.mode = 'cardio';
+    if (exerciseId) formState.cardioExerciseId = exerciseId;
+  } else {
+    formState.mode = 'strength';
+    if (exerciseId) {
+      formState.exerciseId = exerciseId;
+      if (state?.sets) {
+        const prev = getLastSetForExercise(state.sets, exerciseId);
+        if (prev) {
+          formState.weightKg = String(prev.weightKg);
+          formState.reps = String(prev.reps);
+          formState.rir = prev.rir ?? 2;
+        }
+      }
+    }
+  }
+}
+
 function getFeelingLabel(settings, tagId) {
   const found = (settings.feelingTags || []).find((t) => t.id === tagId);
   return found ? found.label : tagId;

@@ -8,7 +8,7 @@ import { daysSince } from './calc.js';
 import { icon } from './ui/icons.js';
 import { showToast } from './ui/toast.js';
 import { mountTimerBar } from './ui/timerBar.js';
-import { renderWorkoutView } from './ui/workoutView.js';
+import { renderWorkoutView, applyWorkoutPreset } from './ui/workoutView.js';
 import { renderWeekView } from './ui/weekView.js';
 import { renderPrView } from './ui/prView.js';
 import { renderStatsView } from './ui/statsView.js';
@@ -16,7 +16,7 @@ import { renderSettingsView } from './ui/settingsView.js';
 
 const TAB_META = {
   workout: { title: 'Séance', subtitle: 'Saisie rapide Muscu & Cardio' },
-  week: { title: 'Ma semaine', subtitle: 'Muscles inexploités & fatigue (7j)' },
+  week: { title: 'Ma semaine', subtitle: 'Planning Matin/Aprem & fatigue (7j)' },
   pr: { title: 'Mur de PR', subtitle: 'Records automatiques & manuels' },
   stats: { title: 'Évolution', subtitle: 'Graphiques & filtres' },
   settings: { title: 'Réglages', subtitle: 'Poids, catalogue & sauvegarde' }
@@ -28,6 +28,7 @@ const state = {
   sets: [],
   runs: [],
   manualPRs: [],
+  weekPlans: [],
   settings: { ...DEFAULT_SETTINGS }
 };
 
@@ -38,17 +39,19 @@ const offlineBadgeEl = document.getElementById('offlineBadge');
 const quickBackupBtn = document.getElementById('quickBackupBtn');
 
 async function reloadAll() {
-  const [exercises, sets, runs, manualPRs, settings] = await Promise.all([
+  const [exercises, sets, runs, manualPRs, weekPlans, settings] = await Promise.all([
     db.getAll('exercises'),
     db.getAll('sets'),
     db.getAll('runs'),
     db.getAll('manualPRs'),
+    db.getAll('weekPlans'),
     db.getSettings()
   ]);
   state.exercises = exercises;
   state.sets = sets;
   state.runs = runs;
   state.manualPRs = manualPRs;
+  state.weekPlans = weekPlans;
   state.settings = settings;
 
   restTimer.configure({
@@ -136,6 +139,25 @@ const actions = {
   async deleteExercise(id) {
     await db.delete('exercises', id);
     state.exercises = state.exercises.filter((e) => e.id !== id);
+  },
+
+  async saveWeekPlan(plan) {
+    await db.put('weekPlans', plan);
+    const idx = state.weekPlans.findIndex((p) => p.id === plan.id);
+    if (idx >= 0) state.weekPlans[idx] = plan;
+    else state.weekPlans.push(plan);
+  },
+
+  async deleteWeekPlan(id) {
+    await db.delete('weekPlans', id);
+    state.weekPlans = state.weekPlans.filter((p) => p.id !== id);
+  },
+
+  openWorkoutWithPreset(preset) {
+    applyWorkoutPreset(preset, state);
+    state.tab = 'workout';
+    renderActiveTab();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   },
 
   async wipeHistory() {

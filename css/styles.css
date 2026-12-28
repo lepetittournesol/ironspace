@@ -1032,3 +1032,85 @@ svg.icon {
 .muscle-bar-fill.is-light { background: var(--warning); }
 .muscle-bar-fill.is-optimal { background: var(--success); }
 .muscle-bar-fill.is-high { background: var(--accent); }
+
+/* V1.3 Weekly Planner (Matin / Après-midi) */
+.day-card.is-today {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.plan-slot {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+
+.plan-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.plan-slot-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--border);
+}
+
+.plan-item.is-done {
+  border-color: rgba(34, 197, 94, 0.35);
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.plan-item.is-done .plan-item-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.plan-item-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.plan-check {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  color: #052e16;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.plan-check svg.icon {
+  width: 15px;
+  height: 15px;
+}
+
+.plan-check.is-checked {
+  background: var(--success);
+  border-color: var(--success);
+}

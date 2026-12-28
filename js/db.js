@@ -6,7 +6,7 @@
 import { DEFAULT_EXERCISES, DEFAULT_SETTINGS } from './seed.js';
 
 const DB_NAME = 'ironpace-db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export const STORES = [
   'exercises',
@@ -14,6 +14,7 @@ export const STORES = [
   'sets',
   'runs',
   'manualPRs',
+  'weekPlans',
   'settings'
 ];
 
@@ -50,6 +51,9 @@ export function openDB() {
       if (!db.objectStoreNames.contains('manualPRs')) {
         const store = db.createObjectStore('manualPRs', { keyPath: 'id' });
         store.createIndex('exerciseId', 'exerciseId', { unique: false });
+      }
+      if (!db.objectStoreNames.contains('weekPlans')) {
+        db.createObjectStore('weekPlans', { keyPath: 'id' });
       }
       if (!db.objectStoreNames.contains('settings')) {
         db.createObjectStore('settings', { keyPath: 'id' });
